@@ -1,0 +1,26 @@
+# Оптимизированный Dockerfile (multi-stage build)
+# Вариант для проектов БЕЗ внешних зависимостей - демонстрирует концепцию multi-stage
+
+# ===== Стадия подготовки =====
+FROM node:16 AS base
+WORKDIR /app
+
+# Копируем файлы проекта в базовую стадию
+COPY package.json package-lock.json ./
+COPY server.js ./
+
+# ===== Стадия рантайма =====
+FROM node:16 AS runner
+WORKDIR /app
+
+# Устанавливаем переменную окружения
+ENV NODE_ENV=production
+
+# Копируем подготовленные файлы из базовой стадии
+COPY --from=base /app/package.json ./package.json
+COPY --from=base /app/server.js ./server.js
+
+EXPOSE 3000
+
+# Запускаем напрямую node server.js (без npm для демонстрации отличий)
+CMD ["node", "server.js"]

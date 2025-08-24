@@ -1,0 +1,12 @@
+# Исключаем всё, что не нужно в образе
+node_modules
+npm-debug.log
+*.log
+dist
+coverage
+.git
+.gitignore
+.DS_Store
+.vscode
+.env
+.env.*
